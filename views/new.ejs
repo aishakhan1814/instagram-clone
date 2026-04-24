@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+</head>
+<body>
+
+    <h3>Create New Post</h3>
+
+    <form method="POST" action="/posts">
+        <input placeholder="userprofile" name="profile">
+        <br><br>
+        <input placeholder="Write username" name="username">
+        <br><br>
+
+        <input placeholder="Enter location" name="location">
+        <br><br>
+
+        <!-- MULTIPLE IMAGE INPUTS -->
+        <input placeholder="Image URL 1" name="postImg">
+        <br><br>
+        <input placeholder="Image URL 2" name="postImg">
+        <br><br>
+        <input placeholder="Image URL 3" name="postImg">
+        <br><br>
+
+        <textarea placeholder="Write Caption" rows="4" cols="30" name="caption"></textarea>
+        <br><br>
+
+        <button>Create Post</button>
+
+    </form>
+
+</body>
+</html>

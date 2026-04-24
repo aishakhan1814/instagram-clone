@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+</head>
+<body>
+    <h3>Edit your post<%=post.id%></h3>
+    <form method="POST" action="/posts/<%=post._id%>?_method=PUT">
+        <input name="profile" placeholder="enter your new profilepic">
+        <br>
+       
+        <textarea name="caption" placeholder="rewrite your caption" rows="10" cols="20"></textarea>
+        <button>Edit</button>
+    </form>
+</body>
+</html>

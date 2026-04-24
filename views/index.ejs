@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1><i>Welcome to Instagram</i></h1>
+
+    <form method="GET" action="/posts/new">
+        <button class="newPost">New Post</button>
+    </form>
+
+    <% for(let post of posts){ %>
+        <div class="postcard">
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="left">
+                    <img class="profile" src="<%= post.profile %>" alt="profile">
+
+                    <div class="user-info">
+                        <h4><%= post.username %></h4>
+                        <h5><%= post.location %></h5>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+
+            <!-- POST BODY -->
+            <div class="post_body">
+                <div class="image-container">
+                    <% for(let img of post.postImg){ %>
+                        <img src="<%= img %>" class="post-image">
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                <div class="icons">
+                  <div class="left-icons">
+                 <i class="far fa-heart"></i>
+    <i class="far fa-comment"></i>
+    <i class="far fa-paper-plane"></i>
+
+    <!-- DELETE ICON -->
+    <form action="/posts/<%= post._id %>?_method=DELETE" method="POST" class="delete-form">
+        <button type="submit">
+            <i class="fas fa-trash"></i>
+        </button>
+    </form>
+</div>
+
+                    <div class="right-icons">
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                </div>
+
+                <p><%= post.likes %> likes</p>
+                <p><i><%= post.caption %></i></p>
+                <form method="GET" action="/posts/<%=post._id%>/edit">
+                    <button>Edit</button>
+                </form>
+            </div>
+
+        </div>
+    <% } %>
+
+</body>
+</html>
